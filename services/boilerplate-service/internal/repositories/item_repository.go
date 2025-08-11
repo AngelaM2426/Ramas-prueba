@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"time"
 
-	"ape-go-services/pkg/db"
 	"ape-go-services/boilerplate-service/internal/models"
+	"ape-go-services/pkg/db"
 
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -40,7 +40,12 @@ func (r *ItemRepository) GetAll() ([]models.Item, error) {
 	if err != nil {
 		return nil, fmt.Errorf("failed to find items: %w", err)
 	}
-	defer cursor.Close(ctx)
+	defer func() {
+		if cerr := cursor.Close(ctx); cerr != nil {
+			// Log or handle the error as needed, here we just print to stderr
+			fmt.Printf("failed to close cursor: %v\n", cerr)
+		}
+	}()
 
 	var items []models.Item
 	if err := cursor.All(ctx, &items); err != nil {
