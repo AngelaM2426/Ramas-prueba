@@ -61,3 +61,22 @@ npm install -g @devcontainers/cli
 # Check installation
 devcontainer --version
 ```
+
+If you are using vscode. You could want to edit .vscode/settings.json this way,
+to enable integration tests to work fine.
+
+```
+{
+  "go.useLanguageServer": true,
+  "go.formatTool": "gofmt",
+  "go.lintTool": "golangci-lint",
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "explicit"
+  },
+  "go.toolsManagement.autoUpdate": true,
+  "go.buildFlags": [
+    "-tags=integration"
+  ]
+}
+```
