@@ -29,7 +29,14 @@ func TestNoticiaService_GetNoticiasActivas_Success(t *testing.T) {
 	service := NewNoticiaServiceWithRepository(mockRepo)
 
 	expectedNoticias := []models.Noticia{
-		{ID: primitive.NewObjectID(), Titulo: "Test News 1", FechaNoticia: time.Now()},
+		{
+			ID:                   primitive.NewObjectID(),
+			Titulo:               "Test News 1",
+			DescripcionAbreviada: "Short description here.",
+			TextoCompleto:        "Full text of the news article goes here.",
+			DocumentoId:          222,
+			FechaNoticia:         time.Now(),
+		},
 	}
 	mockRepo.On("FindActivas").Return(expectedNoticias, nil)
 
