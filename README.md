@@ -63,7 +63,7 @@ devcontainer --version
 ```
 
 If you are using vscode. You could want to edit .vscode/settings.json this way,
-to enable integration tests to work fine.
+to enable integration tests to work fine (Add go.buildFlags).
 
 ```
 {
