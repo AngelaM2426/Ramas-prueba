@@ -12,7 +12,7 @@ func SetupRoutes(router *gin.Engine) {
 	// API v1 group
 	v1 := router.Group("/api/v1")
 
-	// Noticia routes (new)
+	// Noticia routes
 	noticiaHandler := handlers.NewNoticiaHandler()
 	noticias := v1.Group("/noticias")
 	{
