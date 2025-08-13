@@ -10,6 +10,10 @@ run:
 test:
 	go test ./...
 
+# Run tests in verbose mode
+test-v:
+	go test -v ./...
+
 # Format code
 fmt:
 	go fmt ./...
