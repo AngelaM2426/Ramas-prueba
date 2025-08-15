@@ -1,46 +1,32 @@
 package main
 
 import (
-	"ape-go-services/analytics-service/internal/db"
 	"log"
-	"os"
+
+	v1 "ape-go-services/analytics-service/internal/api/v1"
+	"ape-go-services/analytics-service/internal/models"
+	"ape-go-services/pkg/db"
 
 	"github.com/gin-gonic/gin"
-	"github.com/joho/godotenv"
 )
 
 func main() {
+	// 1) Conectar a Postgres
+	if _, err := db.ConnectPostgres(); err != nil {
+		log.Fatal(err)
+	}
+	defer db.DisconnectPostgres()
 
-    // Load environment variables from .env file
-    if err := godotenv.Load(); err != nil {
-        log.Println("No .env file found, continuing with system env vars")
-    }
+	// 2) Migrar el modelo (crea tabla si no existe)
+	if err := db.GetPostgres().AutoMigrate(&models.DatoDelDia{}); err != nil {
+		log.Fatal(err)
+	}
 
-	// Connect to DB
-	db.Connect()
-
-    port := os.Getenv("PORT")
-    if port == "" {
-        port = "8080"
-    }
-
-    router := gin.New()
-    router.Use(gin.Logger())
-    router.Use(gin.Recovery())
-
-    err := router.SetTrustedProxies(nil)
-    if err != nil {
-        log.Fatalf("Error setting trusted proxies: %v", err)
-    }
-
-    // Healthcheck route
-    router.GET("/health", func(c *gin.Context) {
-        c.JSON(200, gin.H{"status": "ok"})
-    })
-
-    log.Printf("Starting analytics-service on port %s...\n", port)
-    err = router.Run(":" + port)
-    if err != nil {
-        log.Fatal("Failed to start server:", err)
-    }
+	// 3) Servidor HTTP
+	r := gin.Default()
+	v1.ConfigurarRutas(r)
+	log.Println("Analytics Service escuchando en :8080")
+	if err := r.Run(":8080"); err != nil {
+		log.Fatal(err)
+	}
 }
