@@ -18,4 +18,11 @@ func SetupRoutes(router *gin.Engine) {
 	{
 		noticias.GET("/hoy", noticiaHandler.GetNoticiasActivas)
 	}
+
+	// Video testimonial routes
+	videoHandler := handlers.NewVideoTestimonialHandler()
+	videos := v1.Group("/videos-testimoniales")
+	{
+		videos.GET("/activos", videoHandler.GetVideosActivos)
+	}
 }
