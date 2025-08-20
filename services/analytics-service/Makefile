@@ -6,13 +6,17 @@ build:
 run:
 	go run ./cmd/server
 
-# Run tests
+# Run tests (unit tests by default)
 test:
 	go test ./...
 
 # Run tests in verbose mode
 test-v:
 	go test -v ./...
+
+# Run only the integration tests (requires database and the 'integration' tag)
+test-integration:
+	go test -v -tags=integration ./...
 
 # Format code
 fmt:
