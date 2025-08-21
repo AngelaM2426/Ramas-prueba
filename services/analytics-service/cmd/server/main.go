@@ -9,11 +9,12 @@ import (
 	"os/signal"
 	"syscall"
 
+
 	"github.com/gin-gonic/gin"
-	"github.com/joho/godotenv"
 )
 
 func main() {
+
 	if err := godotenv.Load(); err != nil {
 		log.Println("No .env file found, continuing with system env vars")
 	}
@@ -71,4 +72,5 @@ func configurarCierreControlado() {
 		log.Println("All connections closed. Exiting application.")
 		os.Exit(0)
 	}()
+
 }
