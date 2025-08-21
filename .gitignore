@@ -32,3 +32,6 @@ Thumbs.db
 coverage.*
 *.prof
 tmp.md
+
+# Duck DB
+**/data/
