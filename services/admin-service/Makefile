@@ -1,6 +1,6 @@
 # Build the service binary
 build:
-	go build -o bin/admin-service ./cmd/server
+	go build -o bin/main ./cmd/server
 
 # Run the service locally
 run:
