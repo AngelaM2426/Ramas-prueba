@@ -17,6 +17,5 @@ FROM gcr.io/distroless/base-debian12
 
 WORKDIR /app
 COPY --from=builder /app/services/public-data-service/main .
-COPY --from=builder /app/services/public-data-service/.env .
 
 CMD ["./main"]

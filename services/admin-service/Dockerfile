@@ -12,13 +12,10 @@ WORKDIR /app/services/admin-service
 
 RUN go mod tidy && go build -o main ./cmd/server
 
-# ----------------------------------------------
-
 # Final stage
 FROM gcr.io/distroless/base-debian12
 
 WORKDIR /app
 COPY --from=builder /app/services/admin-service/main .
-COPY --from=builder /app/services/admin-service/.env .
 
 CMD ["./main"]

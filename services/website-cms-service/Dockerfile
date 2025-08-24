@@ -17,6 +17,5 @@ FROM gcr.io/distroless/base-debian12
 
 WORKDIR /app
 COPY --from=builder /app/services/website-cms-service/main .
-COPY --from=builder /app/services/website-cms-service/.env .
 
 CMD ["./main"]

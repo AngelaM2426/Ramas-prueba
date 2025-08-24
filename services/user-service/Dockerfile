@@ -17,6 +17,5 @@ FROM gcr.io/distroless/base-debian12
 
 WORKDIR /app
 COPY --from=builder /app/services/user-service/main .
-COPY --from=builder /app/services/user-service/.env .
 
 CMD ["./main"]
