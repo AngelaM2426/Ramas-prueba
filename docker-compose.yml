@@ -1,0 +1,434 @@
+networks:
+  ape:
+    name: ape
+    driver: bridge
+
+volumes:
+  pgdata-admin-service:
+  pgdata-analytics-service:
+  pgdata-boilerplate-service:
+  pgdata-document-service:
+  pgdata-job-offers-service:
+  pgdata-job-posting-service:
+  pgdata-public-data-service:
+  pgdata-user-cv-service:
+  pgdata-user-service:
+  pgdata-website-cms-service:
+  redis-data:
+#  caddy_data: { }
+#  caddy_config: { }
+
+services:
+  # ---- Infra compartida ------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    networks: [ape]
+    restart: unless-stopped
+
+  # ---- PostgreSQL por servicio (v16) -----------------------------------------
+  postgres-admin-service:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: admin_service
+      TZ: ${TZ}
+    ports: ["5433:5432"]   # opcional; quítalo si no necesitas acceso desde host
+    volumes:
+      - pgdata-admin-service:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d admin_service"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks: [ape]
+    restart: unless-stopped
+
+  postgres-analytics-service:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: analytics_service
+      TZ: ${TZ}
+    ports: ["5434:5432"]
+    volumes:
+      - pgdata-analytics-service:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d analytics_service"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks: [ape]
+    restart: unless-stopped
+
+  postgres-boilerplate-service:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: boilerplate_service
+      TZ: ${TZ}
+    ports: ["5435:5432"]
+    volumes:
+      - pgdata-boilerplate-service:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d boilerplate_service"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks: [ape]
+    restart: unless-stopped
+
+  postgres-document-service:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: document_service
+      TZ: ${TZ}
+    ports: ["5436:5432"]
+    volumes:
+      - pgdata-document-service:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d document_service"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks: [ape]
+    restart: unless-stopped
+
+  postgres-job-offers-service:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: job_offers_service
+      TZ: ${TZ}
+    ports: ["5437:5432"]
+    volumes:
+      - pgdata-job-offers-service:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d job_offers_service"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks: [ape]
+    restart: unless-stopped
+
+  postgres-job-posting-service:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: job_posting_service
+      TZ: ${TZ}
+    ports: ["5438:5432"]
+    volumes:
+      - pgdata-job-posting-service:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d job_posting_service"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks: [ape]
+    restart: unless-stopped
+
+  postgres-public-data-service:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: public_data_service
+      TZ: ${TZ}
+    ports: ["5439:5432"]
+    volumes:
+      - pgdata-public-data-service:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d public_data_service"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks: [ape]
+    restart: unless-stopped
+
+  postgres-user-cv-service:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: user_cv_service
+      TZ: ${TZ}
+    ports: ["5440:5432"]
+    volumes:
+      - pgdata-user-cv-service:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d user_cv_service"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks: [ape]
+    restart: unless-stopped
+
+  postgres-user-service:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: user_service
+      TZ: ${TZ}
+    ports: ["5441:5432"]
+    volumes:
+      - pgdata-user-service:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d user_service"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks: [ape]
+    restart: unless-stopped
+
+  postgres-website-cms-service:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: website_cms_service
+      TZ: ${TZ}
+    ports: ["5442:5432"]
+    volumes:
+      - pgdata-website-cms-service:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d website_cms_service"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks: [ape]
+    restart: unless-stopped
+
+  # ---- Microservicios Go -----------------------------------------------------
+  admin-service:
+    container_name: admin-service
+    image: ghcr.io/ape-sena-2025/ape-admin-service:dev
+    environment:
+      DB_HOST: postgres-admin-service
+      DB_PORT: 5432
+      DB_NAME: admin_service
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DATABASE_URL: postgres://${DB_USER}:${DB_PASSWORD}@postgres-admin-service:5432/admin_service?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+      GIN_MODE: release
+    depends_on:
+      postgres-admin-service:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    expose: ["8080"]
+    networks: [ape]
+    restart: unless-stopped
+
+  analytics-service:
+    container_name: analytics-service
+    image: ghcr.io/ape-sena-2025/ape-analytics-service:dev
+    environment:
+      DB_HOST: postgres-analytics-service
+      DB_PORT: 5432
+      DB_NAME: analytics_service
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DATABASE_URL: postgres://${DB_USER}:${DB_PASSWORD}@postgres-analytics-service:5432/analytics_service?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+      GIN_MODE: release
+    depends_on:
+      postgres-analytics-service:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    expose: ["8080"]
+    networks: [ape]
+    restart: unless-stopped
+
+  boilerplate-service:
+    container_name: boilerplate-service
+    image: ghcr.io/ape-sena-2025/ape-boilerplate-service:dev
+    environment:
+      DB_HOST: postgres-boilerplate-service
+      DB_PORT: 5432
+      DB_NAME: boilerplate_service
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DATABASE_URL: postgres://${DB_USER}:${DB_PASSWORD}@postgres-boilerplate-service:5432/boilerplate_service?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+      GIN_MODE: release
+    depends_on:
+      postgres-boilerplate-service:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    expose: ["8080"]
+    networks: [ape]
+    restart: unless-stopped
+
+  document-service:
+    container_name: document-service
+    image: ghcr.io/ape-sena-2025/ape-document-service:dev
+    environment:
+      DB_HOST: postgres-document-service
+      DB_PORT: 5432
+      DB_NAME: document_service
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DATABASE_URL: postgres://${DB_USER}:${DB_PASSWORD}@postgres-document-service:5432/document_service?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+      GIN_MODE: release
+    depends_on:
+      postgres-document-service:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    expose: ["8080"]
+    networks: [ape]
+    restart: unless-stopped
+
+  job-offers-service:
+    container_name: job-offers-service
+    image: ghcr.io/ape-sena-2025/ape-job-offers-service:dev
+    environment:
+      DB_HOST: postgres-job-offers-service
+      DB_PORT: 5432
+      DB_NAME: job_offers_service
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DATABASE_URL: postgres://${DB_USER}:${DB_PASSWORD}@postgres-job-offers-service:5432/job_offers_service?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+      GIN_MODE: release
+    depends_on:
+      postgres-job-offers-service:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    expose: ["8080"]
+    networks: [ape]
+    restart: unless-stopped
+
+  job-posting-service:
+    container_name: job-posting-service
+    image: ghcr.io/ape-sena-2025/ape-job-posting-service:dev
+    environment:
+      DB_HOST: postgres-job-posting-service
+      DB_PORT: 5432
+      DB_NAME: job_posting_service
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DATABASE_URL: postgres://${DB_USER}:${DB_PASSWORD}@postgres-job-posting-service:5432/job_posting_service?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+      GIN_MODE: release
+    depends_on:
+      postgres-job-posting-service:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    expose: ["8080"]
+    networks: [ape]
+    restart: unless-stopped
+
+  public-data-service:
+    container_name: public-data-service
+    image: ghcr.io/ape-sena-2025/ape-public-data-service:dev
+    environment:
+      DB_HOST: postgres-public-data-service
+      DB_PORT: 5432
+      DB_NAME: public_data_service
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DATABASE_URL: postgres://${DB_USER}:${DB_PASSWORD}@postgres-public-data-service:5432/public_data_service?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+      GIN_MODE: release
+    depends_on:
+      postgres-public-data-service:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    expose: ["8080"]
+    networks: [ape]
+    restart: unless-stopped
+
+  user-cv-service:
+    container_name: user-cv-service
+    image: ghcr.io/ape-sena-2025/ape-user-cv-service:dev
+    environment:
+      DB_HOST: postgres-user-cv-service
+      DB_PORT: 5432
+      DB_NAME: user_cv_service
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DATABASE_URL: postgres://${DB_USER}:${DB_PASSWORD}@postgres-user-cv-service:5432/user_cv_service?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+      GIN_MODE: release
+    depends_on:
+      postgres-user-cv-service:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    expose: ["8080"]
+    networks: [ape]
+    restart: unless-stopped
+
+  user-service:
+    container_name: user-service
+    image: ghcr.io/ape-sena-2025/ape-user-service:dev
+    environment:
+      DB_HOST: postgres-user-service
+      DB_PORT: 5432
+      DB_NAME: user_service
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DATABASE_URL: postgres://${DB_USER}:${DB_PASSWORD}@postgres-user-service:5432/user_service?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+      GIN_MODE: release
+    depends_on:
+      postgres-user-service:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    expose: ["8080"]
+    networks: [ape]
+    restart: unless-stopped
+
+  website-cms-service:
+    container_name: website-cms-service
+    image: ghcr.io/ape-sena-2025/ape-website-cms-service:dev
+    environment:
+      DB_HOST: postgres-website-cms-service
+      DB_PORT: 5432
+      DB_NAME: website_cms_service
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DATABASE_URL: postgres://${DB_USER}:${DB_PASSWORD}@postgres-website-cms-service:5432/website_cms_service?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+      GIN_MODE: release
+    depends_on:
+      postgres-website-cms-service:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    expose: ["8080"]
+    networks: [ape]
+    restart: unless-stopped
+
+#  caddy:
+#    image: caddy:2
+#    container_name: ape-caddy-backend
+#    ports:
+#      - "80:80"
+#      - "443:443"
+#    volumes:
+#      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+#      - caddy_data:/data
+#      - caddy_config:/config
+#    networks: [ ape ]
+#    restart: unless-stopped

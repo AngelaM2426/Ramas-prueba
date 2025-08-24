@@ -1,0 +1,118 @@
+{
+	email ander.irs@gmail.com
+	# (Opcional) logging global
+	# admin off
+}
+
+# --------- Snippets reutilizables ---------
+
+(common_api) {
+	encode gzip
+
+	# Headers base
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+	}
+
+	# --- CORS (restringido) ---
+	# Orígenes permitidos (agrega/quita según necesites)
+	@cors_allowed header Origin https://users.ape-labs.online https://transactional.ape-labs.online http://localhost:5173 http://localhost:3000
+	@preflight method OPTIONS
+
+	# Preflight
+	handle @preflight {
+		header Access-Control-Allow-Origin "{http.request.header.Origin}"
+		header Access-Control-Allow-Methods "GET,POST,PUT,PATCH,DELETE,OPTIONS"
+		header Access-Control-Allow-Headers "Authorization,Content-Type,X-Requested-With"
+		header Access-Control-Max-Age "86400"
+		header Access-Control-Allow-Credentials "true"
+		respond "" 204
+	}
+
+	# Respuestas normales
+	header @cors_allowed Access-Control-Allow-Origin "{http.request.header.Origin}"
+	header @cors_allowed Vary "Origin"
+	header Access-Control-Allow-Credentials "true"
+
+	# Logs por sitio (opcional)
+	# log {
+	#   output stdout
+	#   format console
+	#   level INFO
+	# }
+}
+
+# --------- APIs por subdominio ---------
+
+admin.api.ape-labs.online {
+	import common_api
+	reverse_proxy admin-service:8080 {
+		# health_uri /health
+	}
+}
+
+analytics.api.ape-labs.online {
+	import common_api
+	reverse_proxy analytics-service:8080 {
+		# health_uri /health
+	}
+}
+
+document.api.ape-labs.online {
+	import common_api
+	reverse_proxy document-service:8080 {
+		# health_uri /health
+	}
+}
+
+job-offers.api.ape-labs.online {
+	import common_api
+	reverse_proxy job-offers-service:8080 {
+		# health_uri /health
+	}
+}
+
+job-posting.api.ape-labs.online {
+	import common_api
+	reverse_proxy job-posting-service:8080 {
+		# health_uri /health
+	}
+}
+
+public-data.api.ape-labs.online {
+	import common_api
+	reverse_proxy public-data-service:8080 {
+		# health_uri /health
+	}
+}
+
+user-cv.api.ape-labs.online {
+	import common_api
+	reverse_proxy user-cv-service:8080 {
+		# health_uri /health
+	}
+}
+
+user.api.ape-labs.online {
+	import common_api
+	reverse_proxy user-service:8080 {
+		# health_uri /health
+	}
+}
+
+website-cms.api.ape-labs.online {
+	import common_api
+	reverse_proxy website-cms-service:8080 {
+		# health_uri /health
+	}
+}
+
+boilerplate.api.ape-labs.online {
+	import common_api
+	reverse_proxy boilerplate-service:8080 {
+		# health_uri /health
+	}
+}
