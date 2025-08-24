@@ -8,9 +8,9 @@ WORKDIR /app
 COPY . .
 
 # Move into the service directory
-WORKDIR /app
+WORKDIR /app/services/admin-service
 
-RUN make tidy && make build-service name=admin-service
+RUN go mod tidy && go build -o main ./cmd/server
 
 # ----------------------------------------------
 
@@ -18,7 +18,7 @@ RUN make tidy && make build-service name=admin-service
 FROM gcr.io/distroless/base-debian12
 
 WORKDIR /app
-COPY --from=builder /app/services/admin-service/bin/main .
+COPY --from=builder /app/services/admin-service/main .
 COPY --from=builder /app/services/admin-service/.env .
 
 CMD ["./main"]
