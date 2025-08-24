@@ -5,6 +5,7 @@ networks:
 
 volumes:
   mongo-website-cms-data:
+  mongo-boilerplate-data:
   pgdata-admin-service:
   pgdata-analytics-service:
   pgdata-boilerplate-service:
@@ -38,6 +39,22 @@ services:
       MONGO_INITDB_DATABASE: website_cms
     volumes:
       - mongo-website-cms-data:/data/db
+    networks: [ ape ]
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD-SHELL", "mongosh --quiet -u \"$${MONGO_INITDB_ROOT_USERNAME}\" -p \"$${MONGO_INITDB_ROOT_PASSWORD}\" --authenticationDatabase admin --eval 'db.runCommand({ ping: 1 }).ok' | grep 1" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mongo-boilerplate:
+    image: mongo:7
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: boilerplate
+    volumes:
+      - mongo-boilerplate-data:/data/db
     networks: [ ape ]
     restart: unless-stopped
     healthcheck:
@@ -282,6 +299,8 @@ services:
       DATABASE_URL: postgres://${DB_USER}:${DB_PASSWORD}@postgres-boilerplate-service:5432/boilerplate_service?sslmode=disable
       REDIS_URL: redis://redis:6379/0
       GIN_MODE: release
+      MONGO_URI: mongodb://${MONGO_ROOT_USER}:${MONGO_ROOT_PASSWORD}@mongo-website-cms:27017/boilerplate?authSource=admin&retryWrites=true&w=majority
+      MONGO_DB: boilerplate
     depends_on:
       postgres-boilerplate-service:
         condition: service_healthy
