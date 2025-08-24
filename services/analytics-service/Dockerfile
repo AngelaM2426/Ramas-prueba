@@ -15,8 +15,6 @@ RUN go mod tidy && go build -o main ./cmd/server
 # Final stage
 FROM gcr.io/distroless/cc-debian12
 
-RUN apt-get update
-
 WORKDIR /app
 COPY --from=builder /app/services/analytics-service/main .
 
