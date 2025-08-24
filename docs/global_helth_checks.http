@@ -1,26 +1,29 @@
 ### GET Health Check (admin-service)
-GET {{baseUrl}}:8080/health
+GET {{baseUrlAdmin}}/health
 
 ### GET Health Check (analytics-service)
-GET {{baseUrl}}:8081/health
+GET {{baseUrlAnalytics}}/health
 
 ### GET Health Check (document-service)
-GET {{baseUrl}}:8082/health
+GET {{baseUrlDocument}}/health
 
 ### GET Health Check (job-offers-service)
-GET {{baseUrl}}:8083/health
+GET {{baseUrlJobOffers}}/health
 
 ### GET Health Check (job-posting-service)
-GET {{baseUrl}}:8084/health
+GET {{baseUrlJobPosting}}/health
 
 ### GET Health Check (public-data-service)
-GET {{baseUrl}}:8085/health
+GET {{baseUrlPublicData}}/health
 
 ### GET Health Check (user-cv-service)
-GET {{baseUrl}}:8086/health
+GET {{baseUrlUserCv}}/health
 
 ### GET Health Check (user-service)
-GET {{baseUrl}}:8087/health
+GET {{baseUrlUser}}/health
 
 ### GET Health Check (website-cms-service)
-GET {{baseUrl}}:8088/health
+GET {{baseUrlWebsiteCms}}/health
+
+### GET Health Check (boilerplate-service)
+GET {{baseUrlBoilerplate}}/health

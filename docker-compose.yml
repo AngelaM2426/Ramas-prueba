@@ -4,6 +4,7 @@ networks:
     driver: bridge
 
 volumes:
+  mongo-website-cms-data:
   pgdata-admin-service:
   pgdata-analytics-service:
   pgdata-boilerplate-service:
@@ -27,6 +28,23 @@ services:
       - redis-data:/data
     networks: [ape]
     restart: unless-stopped
+
+  # ---- MongoDB (v7) -----------------------------------------
+  mongo-website-cms:
+    image: mongo:7
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: website_cms
+    volumes:
+      - mongo-website-cms-data:/data/db
+    networks: [ ape ]
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD-SHELL", "mongosh --quiet -u \"$${MONGO_INITDB_ROOT_USERNAME}\" -p \"$${MONGO_INITDB_ROOT_PASSWORD}\" --authenticationDatabase admin --eval 'db.runCommand({ ping: 1 }).ok' | grep 1" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
 
   # ---- PostgreSQL por servicio (v16) -----------------------------------------
   postgres-admin-service:
@@ -411,7 +429,11 @@ services:
       DATABASE_URL: postgres://${DB_USER}:${DB_PASSWORD}@postgres-website-cms-service:5432/website_cms_service?sslmode=disable
       REDIS_URL: redis://redis:6379/0
       GIN_MODE: release
+      MONGO_URI: mongodb://${MONGO_ROOT_USER}:${MONGO_ROOT_PASSWORD}@mongo-website-cms:27017/website_cms?authSource=admin&retryWrites=true&w=majority
+      MONGO_DB: website_cms
     depends_on:
+      mongo-website-cms:
+        condition: service_healthy
       postgres-website-cms-service:
         condition: service_healthy
       redis:
