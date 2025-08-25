@@ -1,23 +1,24 @@
 #!/bin/bash
-# Sale inmediatamente si un comando falla.
+# Exit immediately if a command fails.
 set -e
 
-echo "🛑 Deteniendo todo el entorno de desarrollo..."
+echo "🛑 Stopping the entire development environment..."
 
-# Define el comando base para no repetirlo, usando la nueva sintaxis
-# <-- CAMBIO AQUÍ
+# Define the base command to avoid repetition, using the new syntax
+# <-- CHANGE HERE
 COMPOSE_COMMAND="docker compose -f .devcontainer/docker-compose.yml down"
 
-# Revisa si se pasó el argumento --clean para eliminar también los volúmenes
+# Check if the --clean argument was passed to also remove volumes
 if [ "$1" == "--clean" ]; then
-  echo "🧹 Opción --clean detectada. Se eliminarán también los volúmenes de las bases de datos (¡esto borrará todos los datos!)."
-  # Ejecuta el comando 'down' con la opción --volumes para borrar los datos
+  echo "🧹 --clean option detected. Database volumes will also be removed (⚠️ this will delete all data!)."
+  # Run the 'down' command with the --volumes option to wipe the data
   $COMPOSE_COMMAND --volumes
 else
-  echo "ℹ️  Los datos de las bases de datos (volúmenes) se conservarán. Para borrarlos, ejecuta: ./stop-dev.sh --clean"
-  # Ejecuta el comando 'down' estándar, que preserva los volúmenes con datos
+  echo "ℹ️ Database data (volumes) will be preserved. To remove them, run: ./stop-dev.sh --clean"
+  # Run the standard 'down' command, which keeps data volumes
   $COMPOSE_COMMAND
 fi
 
 echo ""
-echo "✅ Entorno de desarrollo detenido correctamente."
+echo "✅ Development environment stopped successfully."
+
