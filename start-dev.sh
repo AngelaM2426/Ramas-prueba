@@ -11,6 +11,7 @@ DEV_COMPOSE_FILE=".devcontainer/docker-compose.yml"
 # --- Pretty Output Colors ---
 GREEN='\033[0;32m'
 YELLOW='\033[0;33m'
+RED='\033[0;31m'
 NC='\033[0m' # No Color
 
 # --- Pre-flight Checks ---
@@ -40,9 +41,11 @@ echo ""
 echo -e "--- 🎉 ${GREEN}Your development environment is ready!${NC} ---"
 echo ""
 echo -e "${YELLOW}Next Steps:${NC}"
-echo "1. Open the Command Palette in VS Code (Ctrl+Shift+P)."
-echo "2. Run the command: ${GREEN}'Dev Containers: Attach to Running Container...'${NC}"
-echo "3. Select the container named ${GREEN}'ape-go-services'${NC} from the list."
+echo -e "1. Open the Command Palette in VS Code (Ctrl+Shift+P)."
+# --- FIX WAS HERE --- vvv
+echo -e "2. Run the command: ${GREEN}'Dev Containers: Attach to Running Container...'${NC}"
+echo -e "3. Select the container named ${GREEN}'ape-go-services'${NC} from the list."
+# --- FIX WAS HERE --- ^^^
 echo ""
 echo "Once inside the container's terminal, you can manage your services:"
 echo -e "   - To start all Go microservices, run: ${YELLOW}make run-all${NC}"
