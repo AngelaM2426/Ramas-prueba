@@ -3,8 +3,6 @@
 # Exit immediately if a command fails
 set -e
 
-# Grant vscode user permissions for Docker socket
-sudo usermod -aG docker vscode
 echo "postCreateCommand script finished successfully."
 
 echo "Initializing .env files for all services..."
