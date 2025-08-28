@@ -5,6 +5,7 @@ package services
 import (
 	"ape-go-services/website-cms-service/internal/models"
 	"errors"
+	"fmt"
 	"testing"
 	"time"
 
@@ -64,6 +65,7 @@ func TestEventoService_GetEventosActivos_RepositoryError(t *testing.T) {
 	// Assert
 	assert.Error(t, err)
 	assert.Nil(t, eventos)
-	assert.Contains(t, err.Error(), "service: could not retrieve active news")
+	fmt.Print(err)
+	assert.Contains(t, err.Error(), "service: could not retrieve active events")
 	mockRepo.AssertExpectations(t)
 }
