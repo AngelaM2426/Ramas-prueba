@@ -25,4 +25,12 @@ func SetupRoutes(router *gin.Engine) {
 	{
 		videos.GET("/activos", videoHandler.GetVideosActivos)
 	}
+
+	// Documento Normativo routes
+
+	DocumentoNormativoHandler := handlers.NewDocumentoNormativoServiceHandler
+	documentos := v1.Group("/documentos-normativos")
+	{
+		documentos.GET("/activos", DocumentoNormativoHandler().GetDocumentosNormativosActivos)
+	}
 }
