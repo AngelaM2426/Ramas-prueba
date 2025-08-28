@@ -1,4 +1,4 @@
-// File: services/website-cms-service/internal/api/v1/routes.go
+// File: services/website-cms-service/internal/api/v1/handlers/Evento_handler.go
 package v1
 
 import (
@@ -25,4 +25,12 @@ func SetupRoutes(router *gin.Engine) {
 	{
 		videos.GET("/activos", videoHandler.GetVideosActivos)
 	}
+
+	// Evento testimonial routes
+	EventoHandler := handlers.NewEventoHandler()
+	eventos := v1.Group("/eventos")
+	{
+		eventos.GET("/activos", EventoHandler.GetEventosActivos)
+	}
+
 }
