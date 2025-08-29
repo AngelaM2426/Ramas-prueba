@@ -1,0 +1,29 @@
+### GET Health Check (admin-service)
+GET {{baseUrlAdmin}}/health
+
+### GET Health Check (analytics-service)
+GET {{baseUrlAnalytics}}/health
+
+### GET Health Check (document-service)
+GET {{baseUrlDocument}}/health
+
+### GET Health Check (job-offers-service)
+GET {{baseUrlJobOffers}}/health
+
+### GET Health Check (job-posting-service)
+GET {{baseUrlJobPosting}}/health
+
+### GET Health Check (public-data-service)
+GET {{baseUrlPublicData}}/health
+
+### GET Health Check (user-cv-service)
+GET {{baseUrlUserCv}}/health
+
+### GET Health Check (user-service)
+GET {{baseUrlUser}}/health
+
+### GET Health Check (website-cms-service)
+GET {{baseUrlWebsiteCms}}/health
+
+### GET Health Check (boilerplate-service)
+GET {{baseUrlBoilerplate}}/health
