@@ -63,6 +63,6 @@ func TestDocumentoNormativos_GetActivos_RepositoryError(t *testing.T) {
 	// Assert
 	assert.Error(t, err)
 	assert.Nil(t, documentos)
-	assert.Contains(t, err.Error(), "service: could not retrieve active documents")
+	assert.Contains(t, err.Error(), "database connection failed")
 	mockRepo.AssertExpectations(t)
 }
